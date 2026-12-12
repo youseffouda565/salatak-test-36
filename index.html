@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تجربة صلاتك 3.6</title>
+  <meta name="description" content="حمّل تطبيق صلاتك للأندرويد: مصحف المدينة بصفحاته، مواقيت الصلاة والأذان، الأذكار، تذكيرات السور المستحبة، قصص الأنبياء، وأكثر.">
+  <meta name="theme-color" content="#062018">
+  <meta property="og:title" content="صلاتك">
+  <meta property="og:description" content="قرآن، أذكار، مواقيت صلاة في تطبيق واحد.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/feature.jpg">
+  <link rel="icon" href="assets/icon.jpg">
+  <style>
+    :root{
+      --bg:#041711;--panel:#0a2b21;--panel2:#0d382b;--ink:#f7fbf7;--muted:#b9cec4;
+      --gold:#e9c979;--gold2:#ffe49a;--green:#34d3a6;--line:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+      background:
+        radial-gradient(circle at 85% -5%,rgba(233,201,121,.24),transparent 34rem),
+        radial-gradient(circle at 0 28%,rgba(52,211,166,.16),transparent 30rem),
+        linear-gradient(180deg,#062018,var(--bg) 52%,#03110c);
+    }
+    a{color:inherit}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{
+      position:sticky;top:0;z-index:10;
+      background:#041711;border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;font-size:22px}
+    .brand img{width:44px;height:44px;border-radius:13px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+    .nav-links{display:flex;align-items:center;gap:20px;color:var(--muted);font-weight:700}
+    .nav-links a{text-decoration:none}
+    .nav-download{
+      padding:10px 18px;border-radius:999px;color:#241a05!important;
+      background:linear-gradient(135deg,var(--gold2),#d9a83f);box-shadow:0 10px 24px rgba(217,168,63,.28)
+    }
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:72px 0 58px}
+    .eyebrow{
+      display:inline-flex;padding:7px 14px;border:1px solid rgba(233,201,121,.4);border-radius:999px;
+      color:var(--gold2);background:rgba(233,201,121,.09);font-weight:800
+    }
+    h1{font-size:clamp(54px,9vw,96px);line-height:1.05;margin:18px 0 8px}
+    .slogan{font-size:clamp(24px,4vw,38px);color:var(--gold2);font-weight:900;margin:0 0 18px}
+    .lead{color:var(--muted);font-size:19px;line-height:1.95;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+    .download{
+      display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;
+      color:#241a05;text-decoration:none;font-size:19px;font-weight:950;
+      background:linear-gradient(135deg,var(--gold2),#d9a83f 62%,#b57f1d);
+      box-shadow:0 18px 38px rgba(217,168,63,.34)
+    }
+    .version{color:var(--muted);line-height:1.7}
+    .version b{color:var(--ink)}
+    .phones{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+    .phones img{
+      width:100%;border-radius:34px;border:1px solid var(--line);
+      box-shadow:0 30px 70px rgba(0,0,0,.45)
+    }
+    .phones img:nth-child(2){margin-top:58px}
+    section{padding:54px 0}
+    .section-head{text-align:center;max-width:760px;margin:0 auto 32px}
+    .section-head h2{font-size:clamp(32px,5vw,50px);margin:0 0 10px}
+    .section-head p{color:var(--muted);font-size:18px;line-height:1.9;margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{
+      padding:24px;border:1px solid var(--line);border-radius:28px;
+      background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+      box-shadow:0 18px 42px rgba(0,0,0,.2)
+    }
+    .icon{
+      width:54px;height:54px;display:grid;place-items:center;border-radius:18px;font-size:27px;
+      background:linear-gradient(145deg,#20c997,#087a55);box-shadow:0 12px 26px rgba(32,201,151,.25)
+    }
+    .card h3{font-size:22px;margin:17px 0 8px}
+    .card p{color:var(--muted);line-height:1.85;margin:0}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .gallery figure{margin:0}
+    .gallery img{width:100%;border-radius:28px;border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.35)}
+    .gallery figcaption{text-align:center;color:var(--muted);font-weight:800;margin-top:10px}
+    .install{
+      display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:34px;
+      border:1px solid rgba(233,201,121,.32);border-radius:36px;
+      background:radial-gradient(circle at 90% 0,rgba(233,201,121,.2),transparent 38%),linear-gradient(150deg,var(--panel2),var(--panel))
+    }
+    .install h2{font-size:38px;margin:0 0 12px}
+    .install p{color:var(--muted);line-height:1.9}
+    ol{margin:0;padding-inline-start:24px;color:var(--muted);line-height:2.05;font-size:17px}
+    ol b{color:var(--ink)}
+    footer{border-top:1px solid var(--line);padding:30px 0 42px;color:var(--muted);text-align:center;line-height:1.9}
+    footer img{width:54px;height:54px;border-radius:16px}
+    @media(max-width:820px){
+      .nav-links a:not(.nav-download){display:none}
+      .hero{grid-template-columns:1fr;padding-top:44px;text-align:center}
+      .actions{justify-content:center}
+      .features{grid-template-columns:1fr 1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .install{grid-template-columns:1fr;padding:26px}
+    }
+    @media(max-width:540px){
+      .features{grid-template-columns:1fr}
+      .phones{gap:11px}
+      .phones img{border-radius:24px}
+      .download{width:100%;justify-content:center}
+    }
+    .visitor-counter{margin:18px auto 4px;display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border:1px solid rgba(233,201,121,.38);border-radius:999px;background:rgba(233,201,121,.09);color:var(--ink);font-weight:700}
+    .visitor-counter strong{color:var(--gold2);font-size:22px;font-variant-numeric:tabular-nums}
+    .instagram-handle{margin:10px auto 2px;display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:800;direction:ltr}
+    .instagram-handle svg{width:22px;height:22px;color:#e1306c}
+    .instagram-handle:hover{color:var(--gold2)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#"><img src="assets/icon.jpg" alt="أيقونة صلاتك"> صلاتك</a>
+      <nav class="nav-links">
+        <a href="#features">المميزات</a>
+        <a href="#screens">صور التطبيق</a>
+        <a href="#install">طريقة التثبيت</a>
+        <a class="nav-download" href="https://github.com/youseffouda565/salatak-test-36/releases/download/v3.6-test/Salatak.apk" download>تنزيل التطبيق</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="eyebrow">نسخة تجربة خاصة · الإصدار 3.6</span>
+        <h1>صلاتك</h1>
+        <p class="slogan">قرآن، أذكار، مواقيت صلاة</p>
+        <p class="lead">
+          دي نسخة تجربة فيها تنبيه التحديث، وبدء الورد التالي مباشرة، وزر الوضع الداكن والعادي.
+          مواقيت دقيقة وأذان كامل، أذكار وأدعية، تذكيرات بالسور المستحبة،
+          قصص الأنبياء، وورد يومي يساعدك على الاستمرار.
+        </p>
+        <div class="actions">
+          <a class="download" href="https://github.com/youseffouda565/salatak-test-36/releases/download/v3.6-test/Salatak.apk" download>⬇ تنزيل صلاتك للأندرويد</a>
+          <div class="version"><b>الإصدار 3.6</b><br>حوالي 29 ميجا · أندرويد 8.0 أو أحدث</div>
+        </div>
+      </div>
+      <div class="phones" aria-label="صور من تطبيق صلاتك">
+        <img src="assets/home.jpg" alt="الشاشة الرئيسية في صلاتك">
+        <img src="assets/mushaf.jpg" alt="قراءة القرآن بصفحات المصحف" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>كل ما تحتاجه في مكان واحد</h2>
+          <p>أدوات إيمانية يومية بواجهة عربية واضحة وتصميم مريح للعين.</p>
+        </div>
+        <div class="features">
+          <article class="card"><div class="icon">📖</div><h3>مصحف المدينة</h3><p>قراءة بصفحات المصحف الـ604، مع حفظ آخر موضع، والتفسير الميسر بالضغط المطوّل على الآية.</p></article>
+          <article class="card"><div class="icon">🕌</div><h3>المواقيت والأذان</h3><p>مواقيت بحسب مدينتك أو موقعك الحالي، وأذان كامل بعشرة مؤذنين حتى والتطبيق مغلق.</p></article>
+          <article class="card"><div class="icon">🔔</div><h3>تذكيرات السور</h3><p>الكهف يوم الجمعة، والملك وآخر آيتين من البقرة والمعوذات قبل النوم، بمواعيد تغيّرها كما تريد.</p></article>
+          <article class="card"><div class="icon">📿</div><h3>الأذكار والورد</h3><p>أذكار الصباح والمساء، ورد يومي بقائمة إنجاز وعدّاد أيام متتالية، وسبحة إلكترونية.</p></article>
+          <article class="card"><div class="icon">🎧</div><h3>الاستماع للقرآن</h3><p>152 قارئًا بمصاحف كاملة، مع تنزيل السور داخل التطبيق وإذاعة القرآن الكريم من القاهرة.</p></article>
+          <article class="card"><div class="icon">🌙</div><h3>قصص وخدمات</h3><p>قصص الأنبياء بالفيديو العربي داخل التطبيق، القبلة، التقويم الهجري، الأدعية، وحاسبة الزكاة.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screens">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>من داخل صلاتك</h2>
+          <p>شاشات حقيقية من الإصدار الحالي.</p>
+        </div>
+        <div class="gallery">
+          <figure><img loading="lazy" decoding="async" src="assets/prayer.jpg" alt="مواقيت الصلاة"><figcaption>مواقيت الصلاة</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/reminders.jpg" alt="تذكيرات السور المستحبة"><figcaption>تذكيرات السور</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/services.jpg" alt="كل خدمات صلاتك"><figcaption>كل الخدمات</figcaption></figure>
+          <figure><img loading="lazy" decoding="async" src="assets/stories.jpg" alt="قصص الأنبياء"><figcaption>قصص الأنبياء</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap install">
+        <div>
+          <h2>ثبّت صلاتك في دقيقة</h2>
+          <p>نزّل ملف التطبيق ثم افتحه من إشعار التنزيل أو من مجلد التنزيلات. إذا كان لديك إصدار سابق، ثبّت الجديد فوقه وستبقى بياناتك وآخر صفحة قراءة كما هي.</p>
+          <a class="download" href="https://github.com/youseffouda565/salatak-test-36/releases/download/v3.6-test/Salatak.apk" download>⬇ تنزيل الإصدار 3.6</a>
+        </div>
+        <ol>
+          <li><b>اضغط زر التنزيل</b> وانتظر اكتمال الملف.</li>
+          <li><b>افتح ملف Salatak.apk</b> من التنزيلات.</li>
+          <li>إذا طلب الهاتف الإذن، اسمح بالتثبيت من المتصفح.</li>
+          <li><b>اضغط تثبيت</b> ثم افتح صلاتك وفعّل إشعارات الأذان والتذكيرات.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <img src="assets/icon.jpg" alt="صلاتك">
+    <div><b>صلاتك</b> · قرآن، أذكار، مواقيت صلاة</div>
+    <div>بياناتك محفوظة على هاتفك. الاستماع للقرآن والراديو وفيديوهات القصص تحتاج إلى اتصال بالإنترنت.</div>
+    <div class="visitor-counter" aria-live="polite"><span>عدد زيارات الموقع</span><strong id="visitorCount">…</strong></div>
+    <br><a class="instagram-handle" href="https://www.instagram.com/yousef_fouda26" target="_blank" rel="noopener" aria-label="Instagram yousef_fouda26"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span>yousef_fouda26</span></a>
+  </footer>
+  <script>
+    (function () {
+      var el = document.getElementById('visitorCount');
+      fetch('https://abacus.jasoncameron.dev/hit/salatak-yousef-565/website-visits', { cache: 'no-store' })
+        .then(function (response) { if (!response.ok) throw new Error('counter'); return response.json(); })
+        .then(function (data) {
+          var value = Number(data && data.value);
+          el.textContent = Number.isFinite(value) ? value.toLocaleString('ar-EG') : '—';
+        })
+        .catch(function () { el.textContent = '—'; });
+    })();
+  </script>
+</body>
+</html>
